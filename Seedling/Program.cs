@@ -1,6 +1,8 @@
 using Seedling.Endpoints;
 using Microsoft.EntityFrameworkCore;
 using Seedling.Data;
+using System.ComponentModel.DataAnnotations;
+using SeedlingValidators;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))); 
 
+builder.Services.AddScoped<UpdateSeedlingValidators>();
 
 var app = builder.Build();
 
