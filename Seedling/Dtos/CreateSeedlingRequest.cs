@@ -9,6 +9,7 @@ namespace Seedling.Dtos
     (
         string Name,
         int PlantingDay,
+        double Price,
         DateTime? GerminationDay
     );
 }

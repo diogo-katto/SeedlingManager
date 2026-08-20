@@ -8,6 +8,8 @@ using Microsoft.EntityFrameworkCore;
 using Seedling.Data;
 using Seedling.Dtos;
 using Seedling.Models;
+using Seedling.Validators;
+using SeedlingValidators;
 
 namespace Seedling.Endpoints
 {
@@ -31,11 +33,12 @@ namespace Seedling.Endpoints
                return Results.Ok(seedling);       
             });
 
-            app.MapPost("/Seedlings", async(UpdateSeedlingRequest dto, AppDbContext db)=>
+            app.MapPost("/Seedlings", async(CreateSeedlingRequest dto,CreateSeedlingValidator validators , AppDbContext db)=>
             {
-                if(string.IsNullOrEmpty(dto.Name))
-                        return Results.BadRequest("Nome é Obrigatório!");
-
+                if(!validators.Validate(dto, out var errors))
+                {
+                    return Results.BadRequest(new{Errors = errors});
+                }
                 var seedling = new SeedlingRecord
                 {
                     Name =dto.Name,
@@ -47,7 +50,12 @@ namespace Seedling.Endpoints
                 
                 return Results.Created($"/Seedlings/{seedling.Id}", seedling);
             });
-            app.MapPut("/Seedlings/{Id}", async (int Id, UpdateSeedlingRequest dto, AppDbContext db)=>{
+            app.MapPut("/Seedlings/{Id}", async (int Id, UpdateSeedlingRequest dto,UpdateSeedlingValidators validators, AppDbContext db)=>
+            {
+                if (!validators.Validate(dto, out var errors))
+                {
+                   return Results.BadRequest(new{Errors = errors}); 
+                }
                 
                 var seedling = await db.Seedlings.FindAsync(Id);
                 if(seedling == null)

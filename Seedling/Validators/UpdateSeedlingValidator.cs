@@ -24,9 +24,7 @@ namespace SeedlingValidators
             {
                 errors.Add("O dia de plantio deve ser um dia entre 1 e 31 ");
             }
-            {
-                errors.Add("O dia do plantio");
-            }
+            
             return errors.Count == 0;
         }
     }
