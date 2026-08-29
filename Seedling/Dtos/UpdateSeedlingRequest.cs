@@ -8,7 +8,7 @@ namespace Seedling.Dtos
     public record UpdateSeedlingRequest
    (
         int PlantingDay,
-        decimal Price,
+        double Price,
         string Name,
         DateTime? GerminationDay
    );

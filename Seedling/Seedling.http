@@ -5,4 +5,31 @@ Accept: application/json
 
 ###
 GET http://localhost:5125/Seedlings
+Accept: application/json
 
+###
+GET http://localhost:5125/Seedlings/1
+Accept: application/json
+
+### Criar uma nova muda
+POST http://localhost:5125/Seedlings
+Content-Type: application/json
+
+{
+  "name": "Shimeji Branco",
+  "price": 12.50,
+  "plantingDay": 15,
+  "germinationDay": "2026-08-29T00:00:00"
+}
+### Atualizar uma muda existente
+PUT http://localhost:5125/Seedlings/1
+Content-Type: application/json
+
+{
+ "name": "Shimeji Branco",
+  "price": 12.50,
+  "plantingDay": 15,
+  "germinationDay": "2026-08-29T00:00:00"
+}
+### Deletar uma muda
+DELETE http://localhost:5125/Seedlings/1

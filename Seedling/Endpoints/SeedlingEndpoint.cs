@@ -70,7 +70,7 @@ namespace Seedling.Endpoints
                 
                 return Results.Ok(seedling);
             });
-            app.MapDelete("/Seedling/{Id}", async (int Id, AppDbContext db) =>
+            app.MapDelete("/Seedlings/{Id}", async (int Id, AppDbContext db) =>
             {
                 var seedling = await db.Seedlings.FindAsync(Id);
                 if(seedling == null)
