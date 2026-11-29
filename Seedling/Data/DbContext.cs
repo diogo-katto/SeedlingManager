@@ -12,6 +12,8 @@ namespace Seedling.Data
         public AppDbContext(DbContextOptions<AppDbContext>options)
                 :base(options){}
 
-       public DbSet<SeedlingRecord> Seedlings { get; set; }     
+       public DbSet<SeedlingRecord> Seedlings { get; set; } 
+
+       public DbSet<User> Users{get;set;}    
     }
 }    
