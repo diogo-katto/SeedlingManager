@@ -63,6 +63,36 @@ namespace Seedling.Endpoints
 
                 return Results.Created($"/Seedling/{user.Id}",user );
             });
+            app.MapDelete("/Seedling/{Id}",async (AppDbContext db,int Id) =>
+            {
+                var user = await db.Users.FindAsync(Id);
+                if (user == null)
+                    return Results.NotFound();
+
+                db.Users.Remove(user);
+                await db.SaveChangesAsync();
+                
+                return Results.NoContent();     
+            } );
+            app.MapPut("/Seedling/{Id}", async(AppDbContext db, Seedling.Dtos.RegisterRequest dto, UserValidator validators, int Id) =>
+            {
+                var user = await db.Users.FindAsync(Id);
+                if(user == null)
+                    return Results.NotFound();
+                user.Email = dto.Email;
+                user.Username = dto.Username;
+                user.HarshPassword = dto.HarshPassword;
+
+                await db.SaveChangesAsync();
+                
+                var response = new UserResponse
+                {
+                    Id = user.Id,
+                    Username = user.Username,
+                    Email = user.Email
+                };
+                return Results.Ok(response);
+            });
         }
     }
 }
