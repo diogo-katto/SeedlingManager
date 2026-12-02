@@ -4,6 +4,7 @@ using Seedling.Data;
 using System.ComponentModel.DataAnnotations;
 using SeedlingValidators;
 using Seedling.Validators;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<UpdateSeedlingValidators>();
 builder.Services.AddScoped<CreateSeedlingValidator>();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
