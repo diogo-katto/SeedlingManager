@@ -7,6 +7,7 @@ namespace Seedling.Dtos
 {
     public class LoginRequest
     {
-        
+        string Email {get;set;} = "";
+        string HarshPassword{get;set;} = "";
     }
 }

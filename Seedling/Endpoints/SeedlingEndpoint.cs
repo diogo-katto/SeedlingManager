@@ -9,7 +9,7 @@ using Seedling.Data;
 using Seedling.Dtos;
 using Seedling.Models;
 using Seedling.Validators;
-using SeedlingValidators;
+using Seedling.Validators;
 
 namespace Seedling.Endpoints
 {

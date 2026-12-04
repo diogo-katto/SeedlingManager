@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Seedling.Dtos;
 
 
-namespace SeedlingValidators
+namespace Seedling.Validators
 {
     public class UpdateSeedlingValidators
     {
